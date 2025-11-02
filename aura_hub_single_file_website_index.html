@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AuraHub</title>
+  <meta name="description" content="AuraHub — personal hub. Exploring creativity, technology, and design — one wave at a time." />
+  <style>
+    :root{
+      --bg:#070617;
+      --glass: rgba(255,255,255,0.04);
+      --accent1: #6a5cff; /* purple */
+      --accent2: #00d4ff; /* blue */
+      --muted: rgba(255,255,255,0.6);
+      --card: rgba(255,255,255,0.03);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:#e9eefc}
+    /* animated gradient background */
+    .bg-wrap{
+      position:fixed;inset:0;z-index:-2;overflow:hidden;
+      background: linear-gradient(120deg,var(--accent2),var(--accent1));
+      filter: blur(40px) saturate(110%);
+      opacity:0.15;
+      animation: gradientShift 12s linear infinite;
+    }
+    @keyframes gradientShift{
+      0%{transform:translateX(-10%) rotate(0deg)}
+      50%{transform:translateX(10%) rotate(2deg)}
+      100%{transform:translateX(-10%) rotate(0deg)}
+    }
+
+    /* subtle SVG wave overlay */
+    .waves{position:fixed;left:0;right:0;bottom:-5vh;height:40vh;z-index:-1;opacity:0.6;pointer-events:none}
+    .container{max-width:980px;margin:0 auto;padding:48px 20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;box-shadow:0 6px 20px rgba(40,15,80,0.4)}
+    .mark svg{width:22px;height:22px}
+    h1{font-size:28px;margin:0}
+    .tag{color:var(--muted);font-size:13px}
+
+    main{padding:40px 0}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+    .cta{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#061021;text-decoration:none;font-weight:600}
+
+    .about{margin-top:18px;color:var(--muted);line-height:1.6}
+    .coming{margin-top:28px;padding:18px;border-radius:12px;background:var(--card);color:var(--muted)}
+
+    /* small responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .hero .right{order:-1}
+    }
+
+    /* subtle reveal animations */
+    .reveal{opacity:0;transform:translateY(8px);transition:all 700ms cubic-bezier(.2,.9,.3,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    footer{padding:28px 0;color:var(--muted);font-size:13px}
+    .links{display:flex;gap:12px;align-items:center}
+    a.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none}
+
+  </style>
+</head>
+<body>
+  <div class="bg-wrap" aria-hidden></div>
+  <!-- svg waves -->
+  <svg class="waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden>
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1">
+        <stop offset="0" stop-color="#1a2a6c" stop-opacity="0.9" />
+        <stop offset="1" stop-color="#b21fdb" stop-opacity="0.8" />
+      </linearGradient>
+    </defs>
+    <path fill="url(#g1)" d="M0,128L48,154.7C96,181,192,235,288,234.7C384,235,480,181,576,154.7C672,128,768,128,864,154.7C960,181,1056,235,1152,245.3C1248,256,1344,224,1392,208L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+  </svg>
+
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark" aria-hidden>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3L20 7v10l-8 4-8-4V7l8-4z" stroke="white" stroke-opacity="0.9" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h1>AuraHub</h1>
+          <div class="tag">Exploring creativity, technology, and design — one wave at a time.</div>
+        </div>
+      </div>
+      <nav class="links">
+        <a class="ghost" href="#coming">Coming Soon</a>
+        <a class="ghost" href="#about">About</a>
+        <a class="ghost" href="#privacy">Privacy</a>
+        <a class="ghost" href="#terms">Terms</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card reveal" id="intro">
+          <h2 style="margin:0 0 8px 0;font-size:24px">Hi — I’m AuraHub.</h2>
+          <p class="about">Welcome to my corner of the internet — a place to share ideas, projects, and experiments. This hub will host links, small projects, and updates as I build them. For now, explore the site and check back soon.</p>
+          <a class="cta" href="#coming">View what's coming</a>
+        </div>
+
+        <aside class="right reveal" style="display:flex;flex-direction:column;gap:14px">
+          <div class="hero-card" style="padding:18px">
+            <strong>Quick info</strong>
+            <div class="about" style="margin-top:8px">No accounts. Minimal tracking. Built with a focus on fast performance and clean design.</div>
+          </div>
+          <div class="hero-card coming" style="padding:14px">
+            <strong>Updates</strong>
+            <div class="about" style="margin-top:8px">Project links and community features are coming soon. Follow updates here.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="reveal" style="margin-top:44px">
+        <h3>About</h3>
+        <p class="about">Exploring creativity, technology, and design — I enjoy building simple, beautiful experiences and sharing them with others. This page acts as a central place for links, projects, and short notes.</p>
+      </section>
+
+      <section id="coming" class="reveal" style="margin-top:30px">
+        <h3>Coming Soon</h3>
+        <div class="coming">
+          <ul style="margin:0 0 0 18px;padding:0;color:var(--muted)">
+            <li>Link hub (Discord, socials)</li>
+            <li>Mini projects / playground</li>
+            <li>Experimental bots and integrations</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- privacy & terms rendered via hash navigation (single-file) -->
+      <section id="policy" class="reveal" style="margin-top:40px">
+        <div id="privacy-page" style="display:none">
+          <h3>Privacy Policy</h3>
+          <p class="about">Last updated: November 2025</p>
+          <p class="about">Welcome to <strong>AuraHub</strong>. We value your privacy and are committed to being transparent about what data is collected when you use our website, why it’s collected, and how it’s handled.</p>
+
+          <h4>Information We Collect</h4>
+          <p class="about">We do not create user accounts or directly store personal data on our own servers. However, certain information may be collected by third-party services used for analytics, performance, and security.</p>
+
+          <h4>Analytics</h4>
+          <p class="about"><strong>Google Analytics</strong> and <strong>PostHog</strong> may collect anonymized usage information, such as pages visited, time spent on site, and general device/browser details.</p>
+
+          <h4>Security & Performance</h4>
+          <p class="about"><strong>Cloudflare</strong> may provide DDoS protection, caching, and firewall services. Cloudflare may log IP addresses, request details, and security events for protection and diagnostics.</p>
+
+          <h4>Cookies & Tracking</h4>
+          <p class="about">Analytics providers may use cookies or similar technologies to collect anonymized usage information. You can disable cookies through your browser settings.</p>
+
+          <h4>How We Use Collected Information</h4>
+          <p class="about">Data is used to improve the website, ensure security, and maintain availability. We do not sell or share personal information for advertising.</p>
+
+          <h4>Data Retention</h4>
+          <p class="about">Analytics and security logs are typically retained for about 30 days and are deleted automatically by providers.</p>
+
+          <h4>Children’s Privacy</h4>
+          <p class="about">The site is not directed at children under 13 and does not knowingly collect personal data from them.</p>
+
+          <h4>Your Rights</h4>
+          <p class="about">Depending on your location, you may have rights such as access, correction, and deletion of data held by third-party providers.</p>
+
+          <h4>Updates to This Policy</h4>
+          <p class="about">We may update this policy periodically; continued use of the site indicates acceptance of changes.</p>
+        </div>
+
+        <div id="terms-page" style="display:none">
+          <h3>Terms of Service</h3>
+          <p class="about">Last updated: November 2025</p>
+
+          <h4>1. Acceptance of Terms</h4>
+          <p class="about">By using AuraHub, you confirm that you agree to these terms. If you disagree, do not use the website.</p>
+
+          <h4>2. Use of the Website</h4>
+          <p class="about">Use AuraHub lawfully and respectfully. Do not attempt to gain unauthorized access or distribute harmful content.</p>
+
+          <h4>3. Intellectual Property</h4>
+          <p class="about">Content, design, and code are protected by copyright. Do not reuse without permission.</p>
+
+          <h4>4. Third-Party Services</h4>
+          <p class="about">We use third-party services like Google Analytics, PostHog, and Cloudflare; these operate under their own policies.</p>
+
+          <h4>5. Disclaimers</h4>
+          <p class="about">AuraHub is provided "as is" without warranties. Use is at your own risk.</p>
+
+          <h4>6. Limitation of Liability</h4>
+          <p class="about">AuraHub is not liable for indirect or consequential damages to the fullest extent allowed by law.</p>
+
+          <h4>7. Changes to These Terms</h4>
+          <p class="about">We may update these terms; continued use indicates acceptance.</p>
+
+          <h4>8. Governing Law</h4>
+          <p class="about">These terms are governed by applicable law in your jurisdiction.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="color:var(--muted)">© <strong>AuraHub</strong> — Built with care.</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <a class="ghost" href="#privacy">Privacy Policy</a>
+          <a class="ghost" href="#terms">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // simple reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){e.target.classList.add('visible')}
+      }
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // hash routing for privacy/terms (single-file approach)
+    function showRoute(){
+      const h = location.hash.replace('#','') || '';
+      document.getElementById('privacy-page').style.display = (h==='privacy') ? 'block' : 'none';
+      document.getElementById('terms-page').style.display = (h==='terms') ? 'block' : 'none';
+      // if not route, ensure main sections visible (CSS already built)
+      // scroll to top for route
+      if(h==='privacy' || h==='terms') window.scrollTo({top:0,behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', showRoute);
+    showRoute();
+
+    // small keyboard accessibility: press C to go to coming
+    window.addEventListener('keydown', e=>{if(e.key.toLowerCase()==='c') location.hash='#coming'});
+  </script>
+</body>
+</html>
